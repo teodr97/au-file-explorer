@@ -1,0 +1,63 @@
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Wpf.exe
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Wpf.deps.json
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Wpf.runtimeconfig.json
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Wpf.dll
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Wpf.pdb
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\App.g.cs
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf_MarkupCompile.cache
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf_MarkupCompile.lref
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.g.resources
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.AssemblyInfoInputs.cache
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.AssemblyInfo.cs
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.csproj.CoreCompileInputs.cache
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.dll
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\refint\AuFileExplorer.Wpf.dll
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.pdb
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.genruntimeconfig.cache
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\ref\AuFileExplorer.Wpf.dll
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\App.baml
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Windows\MainWindow.g.cs
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Windows\MainWindow.baml
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Components\FileTreeView.g.cs
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Components\FileTreeView.baml
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\Microsoft.Extensions.DependencyInjection.dll
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Core.dll
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Core.pdb
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.csproj.AssemblyReference.cache
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileEx.707F3320.Up2Date
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Components\FileTableView.g.cs
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Components\FileTableView.baml
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Wpf.exe
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Wpf.deps.json
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Wpf.runtimeconfig.json
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Wpf.dll
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Wpf.pdb
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\Microsoft.Extensions.DependencyInjection.dll
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Core.dll
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\bin\Debug\net9.0-windows\AuFileExplorer.Core.pdb
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.csproj.AssemblyReference.cache
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Components\FileTableView.g.cs
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Components\FileTreeView.g.cs
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Windows\MainWindow.g.cs
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\App.g.cs
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf_MarkupCompile.cache
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf_MarkupCompile.lref
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\App.baml
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Components\FileTableView.baml
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Components\FileTreeView.baml
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\View\Windows\MainWindow.baml
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.g.resources
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.AssemblyInfoInputs.cache
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.AssemblyInfo.cs
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.csproj.CoreCompileInputs.cache
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.sourcelink.json
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileEx.707F3320.Up2Date
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.dll
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\refint\AuFileExplorer.Wpf.dll
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.pdb
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\AuFileExplorer.Wpf.genruntimeconfig.cache
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Wpf\obj\Debug\net9.0-windows\ref\AuFileExplorer.Wpf.dll

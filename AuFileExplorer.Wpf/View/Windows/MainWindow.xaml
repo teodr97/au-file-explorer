@@ -1,0 +1,33 @@
+﻿<Window x:Class="AuFileExplorer.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AuFileExplorer.Wpf"
+        xmlns:uc="clr-namespace:AuFileExplorer.Wpf.View.Components"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <DockPanel>
+        <TabControl>
+            <TabItem Header="Browser">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1*" />
+                        <RowDefinition Height="5*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="133*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="585*" />
+                        </Grid.ColumnDefinitions>
+                        <ContentControl x:Name="fileTreeHost" Grid.Column="0"/>
+                        <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent"/>
+                        <ContentControl x:Name="fileTableHost" Grid.Column="2"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Search" />
+        </TabControl>
+    </DockPanel>
+</Window>

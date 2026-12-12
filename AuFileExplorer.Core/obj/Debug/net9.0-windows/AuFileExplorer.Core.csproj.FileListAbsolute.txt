@@ -1,0 +1,23 @@
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\bin\Debug\net9.0-windows\AuFileExplorer.Core.deps.json
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\bin\Debug\net9.0-windows\AuFileExplorer.Core.dll
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\bin\Debug\net9.0-windows\AuFileExplorer.Core.pdb
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.AssemblyInfoInputs.cache
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.AssemblyInfo.cs
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.csproj.CoreCompileInputs.cache
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.dll
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\refint\AuFileExplorer.Core.dll
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.pdb
+D:\Projects\Visual Studio\AuFileExplorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\ref\AuFileExplorer.Core.dll
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\bin\Debug\net9.0-windows\AuFileExplorer.Core.deps.json
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\bin\Debug\net9.0-windows\AuFileExplorer.Core.dll
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\bin\Debug\net9.0-windows\AuFileExplorer.Core.pdb
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.AssemblyInfoInputs.cache
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.AssemblyInfo.cs
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.csproj.CoreCompileInputs.cache
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.sourcelink.json
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.dll
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\refint\AuFileExplorer.Core.dll
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\AuFileExplorer.Core.pdb
+D:\Projects\Git\au-file-explorer\AuFileExplorer.Core\obj\Debug\net9.0-windows\ref\AuFileExplorer.Core.dll
