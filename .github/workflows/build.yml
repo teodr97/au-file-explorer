@@ -1,0 +1,20 @@
+name: Build and test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore AuFileExplorer.sln
+      - run: dotnet build AuFileExplorer.sln -c Release --no-restore
+      - run: dotnet test AuFileExplorer.sln -c Release --no-build
