@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuFileExplorer.Wpf", "AuFil
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuFileExplorer.Core", "AuFileExplorer.Core\AuFileExplorer.Core.csproj", "{335706E8-2BD2-40A7-A2BF-FED78FFE83C5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuFileExplorer.Tests", "AuFileExplorer.Tests\AuFileExplorer.Tests.csproj", "{1544C189-7664-4C53-872A-839BBA8B0B2B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{335706E8-2BD2-40A7-A2BF-FED78FFE83C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{335706E8-2BD2-40A7-A2BF-FED78FFE83C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{335706E8-2BD2-40A7-A2BF-FED78FFE83C5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1544C189-7664-4C53-872A-839BBA8B0B2B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1544C189-7664-4C53-872A-839BBA8B0B2B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1544C189-7664-4C53-872A-839BBA8B0B2B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1544C189-7664-4C53-872A-839BBA8B0B2B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
