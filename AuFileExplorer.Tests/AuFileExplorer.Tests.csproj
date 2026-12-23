@@ -8,15 +8,38 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MSTest" Version="4.0.2" />
+    <PackageReference Include="MSTest" Version="4.0.2" PrivateAssets="all" />
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
   </ItemGroup>
 
   <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <EmbeddedResource Include="Fixtures\search-gold.json" />
+    <EmbeddedResource Include="Fixtures\Photos\*" />
+    <Compile Remove="Fixtures\ExecutableFixture.cs" />
+    <_FixtureProduct Include="BROWSER;VIEWER" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\AuFileExplorer.Core\AuFileExplorer.Core.csproj" />
   </ItemGroup>
+
+  <Target Name="_BuildExecutableFixtures" BeforeTargets="SplitResourcesByCulture"
+          DependsOnTargets="ResolveReferences" Condition="'$(DesignTimeBuild)' != 'true'"
+          Inputs="$(MSBuildAllProjects);Fixtures\ExecutableFixture.cs;@(ReferencePath)"
+          Outputs="@(_FixtureProduct->'$(IntermediateOutputPath)%(Identity).exe')">
+    <Csc Sources="Fixtures\ExecutableFixture.cs" References="@(ReferencePath)"
+         TargetType="exe" NoStandardLib="true" NoConfig="true" Deterministic="true"
+         DefineConstants="%(_FixtureProduct.Identity)"
+         OutputAssembly="$(IntermediateOutputPath)%(_FixtureProduct.Identity).exe">
+      <Output TaskParameter="OutputAssembly" ItemName="_FixtureBinary" />
+    </Csc>
+    <ItemGroup>
+      <EmbeddedResource Include="@(_FixtureBinary)" LogicalName="$(RootNamespace).Fixtures.%(Filename)%(Extension)" />
+      <FileWrites Include="@(_FixtureBinary)" />
+    </ItemGroup>
+  </Target>
 
 </Project>

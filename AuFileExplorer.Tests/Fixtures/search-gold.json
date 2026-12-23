@@ -1,0 +1,341 @@
+{
+  "revision": 1,
+  "queries": [
+    {
+      "scope": "Work", "mode": "Names", "text": "bmis", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\FinalSubmission.md": "name",
+        "Work\\Submissions": "name"
+      },
+      "excluded": {
+        "Work\\Submit.md": "near-miss",
+        "Work\\Restricted\\FinalSubmission.md": "inaccessible",
+        "Work-old\\FinalSubmission.md": "outside-scope"
+      }
+    },
+    {
+      "scope": ".", "mode": "Names", "text": "bmis", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\FinalSubmission.md": "name",
+        "Work\\Submissions": "name",
+        "Work-old\\FinalSubmission.md": "name"
+      },
+      "excluded": {
+        "Work\\Submit.md": "near-miss",
+        "Work\\Restricted\\FinalSubmission.md": "inaccessible"
+      }
+    },
+    {
+      "scope": "Work", "mode": "Names", "text": ".TXT", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\Submissions\\notes.txt": "name",
+        "Work\\Work-old\\notes.txt": "name",
+        "Work\\Submissions\\r\u00e9sum\u00e9-\u6771\u4eac.txt": "name"
+      },
+      "excluded": { "Work-old\\notes.txt": "outside-scope" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "pictures of a dog", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\IMG_0421.jpg": "image",
+        "Work\\IMG_7130.png": "image",
+        "Work\\pictures of a dog.jpg": "name"
+      },
+      "excluded": { "Work-old\\IMG_3216.jpg": "outside-scope" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "a train crossing a bridge", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\IMG_1048.jpg": "image",
+        "Work\\IMG_8179.jpg": "image",
+        "Work\\a train crossing a bridge.jpg": "name"
+      },
+      "excluded": { "Work-old\\IMG_4908.jpg": "outside-scope" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "a city street at night", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\IMG_2076.jpg": "image",
+        "Work\\IMG_5632.jpg": "image",
+        "Work\\a city street at night.jpg": "name"
+      },
+      "excluded": { "Work-old\\IMG_9251.jpg": "outside-scope" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "a bowl of fruit", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\IMG_3491.jpg": "image",
+        "Work\\IMG_6812.jpg": "image",
+        "Work\\a bowl of fruit.jpg": "name"
+      },
+      "excluded": { "Work-old\\IMG_5387.jpg": "outside-scope" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "CV files", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\Drafts\\item-031.docx": "document",
+        "Work\\Drafts\\page-07.docx": "document",
+        "Work\\Drafts\\item-032.odt": "document",
+        "Work\\Drafts\\item-033.pdf": "document",
+        "Work\\CV files.pdf": "name"
+      },
+      "excluded": {
+        "Work-old\\Drafts\\item-031.docx": "outside-scope",
+        "Work-old\\Drafts\\item-032.odt": "outside-scope",
+        "Work-old\\Drafts\\item-033.pdf": "outside-scope",
+        "Work\\Drafts\\page-18.pdf": "ocr-disabled",
+        "Work\\Drafts\\page-42.pdf": "ocr-disabled",
+        "Work\\Drafts\\agenda.docx": "not-resume",
+        "Work\\Drafts\\minutes.odt": "not-resume",
+        "Work\\Drafts\\recipe.odt": "not-resume",
+        "Work\\Drafts\\minutes.pdf": "not-resume",
+        "Work\\Drafts\\brochure.pdf": "not-resume"
+      }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "CV files", "filters": {}, "ocr": true,
+      "matches": {
+        "Work\\Drafts\\item-031.docx": "document",
+        "Work\\Drafts\\page-07.docx": "document",
+        "Work\\Drafts\\item-032.odt": "document",
+        "Work\\Drafts\\item-033.pdf": "document",
+        "Work\\CV files.pdf": "name",
+        "Work\\Drafts\\page-18.pdf": "ocr"
+      },
+      "excluded": {
+        "Work-old\\Drafts\\item-031.docx": "outside-scope",
+        "Work-old\\Drafts\\item-032.odt": "outside-scope",
+        "Work-old\\Drafts\\item-033.pdf": "outside-scope",
+        "Work\\Drafts\\page-42.pdf": "not-resume",
+        "Work\\Drafts\\agenda.docx": "not-resume",
+        "Work\\Drafts\\minutes.odt": "not-resume",
+        "Work\\Drafts\\recipe.odt": "not-resume",
+        "Work\\Drafts\\minutes.pdf": "not-resume",
+        "Work\\Drafts\\brochure.pdf": "not-resume"
+      }
+    },
+    {
+      "scope": "Work", "mode": "Regex", "text": "(?i)^report-\\d{4}\\.pdf$", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\report-2025.pdf": "regex",
+        "Work\\Work-old\\REPORT-2026.pdf": "regex"
+      },
+      "excluded": {
+        "Work-old\\report-2024.pdf": "outside-scope",
+        "Work\\report-209.pdf": "wrong-digit-count",
+        "Work\\report-2025-final.pdf": "extra-suffix",
+        "Work\\report-2025.pdf.bak": "wrong-extension"
+      }
+    },
+    {
+      "scope": ".", "mode": "Regex", "text": "(?i)^report-\\d{4}\\.pdf$", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\report-2025.pdf": "regex",
+        "Work\\Work-old\\REPORT-2026.pdf": "regex",
+        "Work-old\\report-2024.pdf": "regex"
+      },
+      "excluded": {
+        "Work\\report-209.pdf": "wrong-digit-count",
+        "Work\\report-2025-final.pdf": "extra-suffix",
+        "Work\\report-2025.pdf.bak": "wrong-extension"
+      }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "Northwind", "filters": {}, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "artist", "Work\\Music\\Northwind.mp3": "name" },
+      "excluded": {
+        "Work-old\\Music\\track07.mp3": "outside-scope",
+        "Work\\Music\\Restricted\\track07.mp3": "inaccessible"
+      }
+    },
+    {
+      "scope": ".", "mode": "All", "text": "Northwind", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\Music\\track07.mp3": "artist",
+        "Work\\Music\\Northwind.mp3": "name",
+        "Work-old\\Music\\track07.mp3": "artist"
+      },
+      "excluded": { "Work\\Music\\Restricted\\track07.mp3": "inaccessible" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "", "filters": { "artist": "Northwind", "ext": "mp3" }, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "artist" },
+      "excluded": {
+        "Work\\Music\\Northwind.mp3": "different-artist",
+        "Work\\Music\\unknown.mp3": "missing-artist",
+        "Work-old\\Music\\track07.mp3": "outside-scope",
+        "Work\\Music\\Restricted\\track07.mp3": "inaccessible"
+      }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "Night Train", "filters": {}, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "album" },
+      "excluded": { "Work-old\\Music\\track07.mp3": "outside-scope", "Work\\Music\\Restricted\\track07.mp3": "inaccessible" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "", "filters": { "album": "Night Train" }, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "album" },
+      "excluded": { "Work-old\\Music\\track07.mp3": "outside-scope", "Work\\Music\\Restricted\\track07.mp3": "inaccessible" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "Glass Harbor", "filters": {}, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "title" },
+      "excluded": { "Work-old\\Music\\track07.mp3": "outside-scope", "Work\\Music\\Restricted\\track07.mp3": "inaccessible" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "", "filters": { "title": "Glass Harbor" }, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "title" },
+      "excluded": { "Work-old\\Music\\track07.mp3": "outside-scope", "Work\\Music\\Restricted\\track07.mp3": "inaccessible" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "Jazz", "filters": {}, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "genre" },
+      "excluded": { "Work-old\\Music\\track07.mp3": "outside-scope", "Work\\Music\\Restricted\\track07.mp3": "inaccessible" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "", "filters": { "genre": "Jazz" }, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "genre" },
+      "excluded": { "Work-old\\Music\\track07.mp3": "outside-scope", "Work\\Music\\Restricted\\track07.mp3": "inaccessible" }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "1998", "filters": {}, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "year" },
+      "excluded": {
+        "Work\\Music\\vault.mp3": "creation-not-release-year",
+        "Work-old\\Music\\track07.mp3": "outside-scope",
+        "Work\\Music\\Restricted\\track07.mp3": "inaccessible"
+      }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "", "filters": { "year": 1998 }, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "year" },
+      "excluded": {
+        "Work\\Music\\vault.mp3": "creation-not-release-year",
+        "Work-old\\Music\\track07.mp3": "outside-scope",
+        "Work\\Music\\Restricted\\track07.mp3": "inaccessible"
+      }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "Acoustic", "filters": {}, "ocr": false,
+      "matches": { "Work\\Acoustic.md": "name" },
+      "excluded": {
+        "Work-old\\Acoustic.md": "outside-scope",
+        "Work\\Music\\track07.mp3": "custom-only",
+        "Work\\Music\\track08.MP3": "custom-only"
+      }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "", "filters": { "meta": { "Mood": "Acoustic" } }, "ocr": false,
+      "matches": { "Work\\Music\\track07.mp3": "Mood" },
+      "excluded": {
+        "Work\\Music\\track08.MP3": "wrong-key",
+        "Work-old\\Music\\track07.mp3": "outside-scope",
+        "Work\\Music\\Restricted\\track07.mp3": "inaccessible"
+      }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "", "filters": { "meta": { "Studio Note": "Acoustic" } }, "ocr": false,
+      "matches": { "Work\\Music\\track08.MP3": "Studio Note" },
+      "excluded": { "Work\\Music\\track07.mp3": "wrong-key", "Work-old\\Music\\track08.MP3": "outside-scope" }
+    },
+    {
+      "scope": "Work\\Music", "mode": "All", "text": "", "filters": { "ext": "mp3" }, "ocr": false,
+      "matches": {
+        "Work\\Music\\track07.mp3": "extension",
+        "Work\\Music\\Northwind.mp3": "extension",
+        "Work\\Music\\track08.MP3": "extension",
+        "Work\\Music\\small.mp3": "extension",
+        "Work\\Music\\boundary.mp3": "extension",
+        "Work\\Music\\old.mp3": "extension",
+        "Work\\Music\\later.mp3": "extension",
+        "Work\\Music\\vault.mp3": "extension",
+        "Work\\Music\\unknown.mp3": "extension"
+      },
+      "excluded": {
+        "Work\\Music\\song.mp3.bak": "wrong-extension",
+        "Work-old\\Music\\track07.mp3": "outside-scope",
+        "Work-old\\Music\\track08.MP3": "outside-scope",
+        "Work\\Music\\Restricted\\track07.mp3": "inaccessible"
+      }
+    },
+    {
+      "scope": "Work\\Music", "mode": "All", "text": "", "filters": { "createdYear": 2024 }, "ocr": false,
+      "matches": {
+        "Work\\Music\\track08.MP3": "created",
+        "Work\\Music\\song.mp3.bak": "created",
+        "Work\\Music\\small.mp3": "created",
+        "Work\\Music\\boundary.mp3": "created",
+        "Work\\Music\\later.mp3": "created"
+      },
+      "excluded": {
+        "Work\\Music\\old.mp3": "wrong-creation-year",
+        "Work-old\\Music\\track07.mp3": "outside-scope",
+        "Work\\Music\\Restricted\\track07.mp3": "inaccessible"
+      }
+    },
+    {
+      "scope": "Work\\Music", "mode": "All", "text": "", "filters": { "modifiedYear": 2025 }, "ocr": false,
+      "matches": {
+        "Work\\Music\\track08.MP3": "modified",
+        "Work\\Music\\song.mp3.bak": "modified",
+        "Work\\Music\\small.mp3": "modified",
+        "Work\\Music\\boundary.mp3": "modified",
+        "Work\\Music\\old.mp3": "modified"
+      },
+      "excluded": {
+        "Work\\Music\\later.mp3": "wrong-modification-year",
+        "Work-old\\Music\\track07.mp3": "outside-scope",
+        "Work\\Music\\Restricted\\track07.mp3": "inaccessible"
+      }
+    },
+    {
+      "scope": "Work\\Music", "mode": "All", "text": "", "filters": { "sizeGreaterThanBytes": 10240 }, "ocr": false,
+      "matches": {
+        "Work\\Music\\track08.MP3": "size",
+        "Work\\Music\\song.mp3.bak": "size",
+        "Work\\Music\\old.mp3": "size",
+        "Work\\Music\\later.mp3": "size"
+      },
+      "excluded": {
+        "Work\\Music\\small.mp3": "too-small",
+        "Work\\Music\\boundary.mp3": "equal-not-greater",
+        "Work-old\\Music\\track07.mp3": "outside-scope",
+        "Work\\Music\\Restricted\\track07.mp3": "inaccessible"
+      }
+    },
+    {
+      "scope": "Work\\Music", "mode": "All", "text": "", "ocr": false,
+      "filters": { "ext": "mp3", "createdYear": 2024, "modifiedYear": 2025, "sizeGreaterThanBytes": 10240 },
+      "matches": { "Work\\Music\\track08.MP3": "properties" },
+      "excluded": {
+        "Work\\Music\\song.mp3.bak": "wrong-extension",
+        "Work\\Music\\old.mp3": "wrong-creation-year",
+        "Work\\Music\\later.mp3": "wrong-modification-year",
+        "Work\\Music\\small.mp3": "too-small",
+        "Work\\Music\\boundary.mp3": "equal-not-greater",
+        "Work-old\\Music\\track07.mp3": "outside-scope",
+        "Work\\Music\\Restricted\\track07.mp3": "inaccessible"
+      }
+    },
+    {
+      "scope": "Work", "mode": "All", "text": "internet explorer", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\Apps\\iexplore.exe": "product",
+        "Work\\Apps\\Internet Explorer.exe": "name"
+      },
+      "excluded": {
+        "Work-old\\Apps\\iexplore.exe": "outside-scope",
+        "Work\\Restricted\\iexplore.exe": "inaccessible"
+      }
+    },
+    {
+      "scope": ".", "mode": "All", "text": "internet explorer", "filters": {}, "ocr": false,
+      "matches": {
+        "Work\\Apps\\iexplore.exe": "product",
+        "Work\\Apps\\Internet Explorer.exe": "name",
+        "Work-old\\Apps\\iexplore.exe": "product"
+      },
+      "excluded": { "Work\\Restricted\\iexplore.exe": "inaccessible" }
+    }
+  ]
+}

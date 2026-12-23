@@ -1,0 +1,93 @@
+{
+  "modifications": "For every photo: applied orientation, limited the longest side to 512 pixels, converted to RGB, removed all embedded metadata and re-encoded as JPEG (quality 86) or PNG. Renamed for the fixture.",
+  "evidence": {
+    "CC0-1.0": "Each linked source displays the CC0 public domain dedication: https://creativecommons.org/publicdomain/zero/1.0/",
+    "Public domain": "The linked Commons licensing section records the author's worldwide public domain release."
+  },
+  "photos": {
+    "IMG_0421.jpg": {
+      "source": "https://www.flickr.com/photos/37996646802@N01/147360429",
+      "creator": "Alan Levine",
+      "rights": "CC0-1.0"
+    },
+    "IMG_7130.png": {
+      "source": "https://www.flickr.com/photos/58184989@N07/52502173501",
+      "creator": "Sheila Spores, USDA Forest Service",
+      "rights": "CC0-1.0"
+    },
+    "pictures of a dog.jpg": {
+      "source": "https://www.flickr.com/photos/64391781@N00/52244688207",
+      "creator": "Dona Hilkey",
+      "rights": "CC0-1.0",
+      "subject": "Black morph red fox"
+    },
+    "IMG_3216.jpg": {
+      "source": "https://www.flickr.com/photos/37996646802@N01/51659712877",
+      "creator": "Alan Levine",
+      "rights": "CC0-1.0"
+    },
+    "IMG_1048.jpg": {
+      "source": "https://commons.wikimedia.org/wiki/File:Klina_bridge_train.JPG",
+      "creator": "Jan Pe\u0161ula",
+      "rights": "CC0-1.0"
+    },
+    "IMG_8179.jpg": {
+      "source": "https://commons.wikimedia.org/wiki/File:Eritrean_Railway_-_2008-11-04-edit2.jpg#Licensing",
+      "creator": "Voice of Clam, edited by Papa Lima Whiskey",
+      "rights": "Public domain"
+    },
+    "a train crossing a bridge.jpg": {
+      "source": "https://www.flickr.com/photos/47739225@N08/52265913672",
+      "creator": "citytransportinfo",
+      "rights": "CC0-1.0",
+      "subject": "Trains at a station"
+    },
+    "IMG_4908.jpg": {
+      "source": "https://commons.wikimedia.org/wiki/File:Kehra_railway_bridge.jpg",
+      "creator": "Zmobbie",
+      "rights": "CC0-1.0"
+    },
+    "IMG_2076.jpg": {
+      "source": "https://www.flickr.com/photos/141783395@N02/51804472014",
+      "creator": "Pierre Blach\u00e9",
+      "rights": "CC0-1.0"
+    },
+    "IMG_5632.jpg": {
+      "source": "https://www.flickr.com/photos/24490288@N04/51810984455",
+      "creator": "Terry Kearney",
+      "rights": "CC0-1.0"
+    },
+    "a city street at night.jpg": {
+      "source": "https://www.flickr.com/photos/104736837@N03/52991122140",
+      "creator": "Fons Heijnsbroek",
+      "rights": "CC0-1.0",
+      "subject": "Amsterdam street in daylight"
+    },
+    "IMG_9251.jpg": {
+      "source": "https://www.flickr.com/photos/24490288@N04/52528741786",
+      "creator": "Terry Kearney",
+      "rights": "CC0-1.0"
+    },
+    "IMG_3491.jpg": {
+      "source": "https://www.flickr.com/photos/184594136@N08/50837635228",
+      "creator": "Margaret Barse, Alabama Extension",
+      "rights": "CC0-1.0"
+    },
+    "IMG_6812.jpg": {
+      "source": "https://commons.wikimedia.org/wiki/File:A_Bowl_Of_Peaches_(168126787).jpg",
+      "creator": "Janos Virag",
+      "rights": "CC0-1.0"
+    },
+    "a bowl of fruit.jpg": {
+      "source": "https://www.flickr.com/photos/200781279@N05/53902759323",
+      "creator": "The Metropolitan Museum of Art, via museado",
+      "rights": "CC0-1.0",
+      "subject": "Empty glass fruit bowl"
+    },
+    "IMG_5387.jpg": {
+      "source": "https://commons.wikimedia.org/wiki/File:Apples_Golden_Variety.JPG",
+      "creator": "Miansari66",
+      "rights": "CC0-1.0"
+    }
+  }
+}
