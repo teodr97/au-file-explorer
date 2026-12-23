@@ -20,9 +20,11 @@ Target: Windows 11 x64, 16 GB RAM, SSD, about one million file entries, no GPU r
 
 ## Current state and design choice
 
-P01 established the .NET 10 LTS baseline. `AuFileExplorer.sln` contains the UI-independent `AuFileExplorer.Core`, the Windows presentation project `AuFileExplorer.Wpf` and the non-shipping MSTest project `AuFileExplorer.Tests`. `App` uses `ServiceCollection` as the single place to wire dependencies. Views retain code-behind and constructor injection. Windows CI builds and tests the solution.
+P01 established the .NET 10 LTS baseline. The shipping projects are the UI-independent `AuFileExplorer.Core` and the Windows presentation project `AuFileExplorer.Wpf`. `App` uses `ServiceCollection` as the single place to wire dependencies. Views retain code-behind and constructor injection. Windows CI builds and tests the solution.
 
-`AuFileExplorer.Core\Services\FileTreeService.cs` synchronously returns lists of ready drives, directories and files. In `AuFileExplorer.Wpf\View\Components`, `FileTreeView` directly calls `FileTableView.DisplayFolderContents`; both enumerate on the UI thread, construct visual items, and swallow access/I/O exceptions. `ShellIcon` already handles small Windows icons. `MainWindow.xaml` has a working Browser layout and an empty Search tab. The search fixtures (P02), index, content extraction, search engine, disk analyzer, file-command service and release packaging are still pending.
+`AuFileExplorer.Core\Services\FileTreeService.cs` synchronously returns lists of ready drives, directories and files. In `AuFileExplorer.Wpf\View\Components`, `FileTreeView` directly calls `FileTableView.DisplayFolderContents`; both enumerate on the UI thread, construct visual items, and swallow access/I/O exceptions. `ShellIcon` already handles small Windows icons. `MainWindow.xaml` has a working Browser layout and an empty Search tab. The index, content extraction, search engine, disk analyzer, file-command service and release packaging are still pending.
+
+P02 supplies reproducible inputs and independent search expectations in `AuFileExplorer.Tests`. The non-shipping [benchmark console](plan.md#running-the-benchmarks) consumes those fixtures. Its two commands measure generation, not retrieval. The real fixture simulates denied paths without modifying permissions; checking actual Windows access remains a separate requirement.
 
 | Approach | Trade-off | Decision |
 |---|---|---|

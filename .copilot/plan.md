@@ -16,7 +16,7 @@ Track progress in the [phase checklist](checklist.md). Use the table below to de
 
 | Phase | Tasks | Check off when |
 |---|---|---|
-| 1. Supported foundation and search examples | P01 complete, P02 pending | The existing browser runs on the supported baseline. The 64-file tree covers the search examples, metadata filters and misleading results; a separate seeded catalog exercises scale. |
+| 1. Supported foundation and search examples | P01 and P02 complete | The existing browser runs on the supported baseline. The 64-file tree covers the search examples, metadata filters and misleading results; a separate seeded catalog exercises scale. |
 | 2. Choose the indexing strategy together | P03 | We have compared scoped lookup, freshness/recovery, size and performance, and recorded a choice before fixing the schema. |
 | 3. Choose the local model together | P04 | We have reviewed corpus coverage, seen results for varied photo descriptions and CVs on CPU, compared footprint and redistribution terms, and agreed on the pack and quality gates. |
 | 4. Daily file management | P05, P06 | Browsing stays responsive; safe file operations and two-way clipboard/drag-and-drop work with Windows Explorer. |
@@ -27,7 +27,7 @@ Track progress in the [phase checklist](checklist.md). Use the table below to de
 
 ## What exists today
 
-`AuFileExplorer.sln` contains two shipping projects and one MSTest project. `AuFileExplorer.Core` targets `net10.0` without UI dependencies. `AuFileExplorer.Wpf` and `AuFileExplorer.Tests` target `net10.0-windows`. `App.xaml.cs` registers dependencies once with `ServiceCollection` and resolves `MainWindow` at startup. The UI uses code-behind and constructor injection.
+`AuFileExplorer.sln` contains two shipping projects, one MSTest project and a non-shipping benchmark console. `AuFileExplorer.Core` targets `net10.0` without UI dependencies. WPF, tests and benchmarks target `net10.0-windows`. `App.xaml.cs` registers dependencies once with `ServiceCollection` and resolves `MainWindow` at startup. The UI uses code-behind and constructor injection.
 
 `FileTreeService` synchronously returns lists of ready drives, directories and files. `FileTreeView` calls `FileTableView.DisplayFolderContents` directly; both read directories and build controls on the UI thread, and both silently catch access/I/O errors. `ShellIcon` is reusable. The Search tab is empty. There is no catalog, file-command service, semantic search or installer.
 
@@ -85,13 +85,13 @@ P01 moved the solution to .NET 10 LTS, removed `UseWPF` from Core, retained the 
 
 ### P02 `acceptance-corpus` - Specify success before choosing algorithms
 
-**Depends on:** P01. **Files:** `T\Fixtures\SearchCorpus.cs`, `T\Fixtures\SyntheticCatalog.cs`, `T\Fixtures\Photos\`, `T\Fixtures\search-gold.json`, `T\SearchCorpusTests.cs`, `tools\AuFileExplorer.Benchmarks\Program.cs`.
+**Status:** Complete. **Depends on:** P01. **Files:** `T\Fixtures\`, `T\SearchCorpusTests.cs`, `T\SearchCorpusFormatTests.cs`, `T\SyntheticCatalogTests.cs`, `T\AuFileExplorer.Tests.csproj`, `tools\AuFileExplorer.Benchmarks\`, `AuFileExplorer.sln`.
 
 Keep both generators in `AuFileExplorer.Tests\Fixtures`, not in Core, WPF or the benchmark runner. Use fixed inputs and a versioned corpus. Never scan personal folders or require installed Office, Internet Explorer, a network connection or a model to create the fixtures.
 
 #### Real files: correctness
 
-`SearchCorpus` creates a fresh temporary `Documents` tree per run, targeting at most **25 MiB of file data**. Count **64 files** including all decoys, not folders, source assets or manifests. Fix relative paths, contents and test timestamps. Clean up only that run's tree, including on failure.
+`SearchCorpus` in `T\Fixtures\GenerateEvalSearchCorpus.cs` creates a fresh temporary `Documents` tree per run, targeting at most **25 MiB of file data**. Count **64 files** including all decoys, not folders, source assets or manifests. Fix relative paths, contents and test timestamps. Clean up only that run's tree, including on failure.
 
 | Files | Contents and purpose |
 |---:|---|
@@ -105,11 +105,15 @@ Check the 16 small public-domain or CC0 photos into `T\Fixtures\Photos` with a `
 
 Write the answer key independently of the generator: record relative paths, query, mode, filters, scope, OCR state, expected match reasons and exclusions. Account for every file. Search `Documents\Work` to exclude `Documents\Work-old`, then `Documents` to include both branches. An inaccessible item stays excluded in either scope. A misleading filename can be a literal hit but never counts as evidence of a visual or document match.
 
+`SearchGold.Load()` in `T\Fixtures\SearchGoldLoader.cs` reads the 32 labeled scenarios for revision 1 from `search-gold.json`. Consumers simulate access denial for the three `Documents`-relative paths in `SearchCorpus.DeniedPaths`. Those files exist and remain readable; the fixture neither changes nor tests Windows ACLs. PdfPig and TagLibSharp are fixture dependencies only, not choices of shipping extractors.
+
 #### Virtual catalog: scale
 
-`SyntheticCatalog` streams **1,000,000 file and directory entries**, including virtual roots, in bounded batches. A fixed corpus revision and seed reproduce the same entries regardless of batch size. Include wide and deep trees, repeated names in different directories, Unicode and sibling prefixes such as `Work` and `Work-old`. Do not materialize the files or persist a second dataset by default.
+`SyntheticCatalog` streams **1,000,000 file and directory entries**, including virtual roots, in bounded batches. The same seed reproduces the same entries regardless of batch size. Neither dataset's revision is part of the seed. Include wide and deep trees, repeated names in different directories, Unicode and sibling prefixes such as `Work` and `Work-old`. Do not materialize the files or persist a second dataset by default.
 
-Each `SyntheticEntry` has eight fields. This is the test input contract in `T\Fixtures\SyntheticCatalog.cs`, not a production storage schema. P03 can compare different ways to index the same input.
+Synthetic revision 2 identifies the switch to direct seeding in benchmark reports. The layout mixes ordinary project folders on `V:\` and `W:\`, a 100,000-file `W:\Inbox` and a branch under `V:\Documents\Work\Archive` longer than 260 characters. `ReadBatches` accepts 1 to 4,096 entries per batch. The benchmark uses seed 42 and batches of 1,024.
+
+Each `SyntheticEntry` has eight fields. This is the test input contract in `T\Fixtures\GenerateEvalSyntheticCatalog.cs`, not a production storage schema. P03 can compare different ways to index the same input.
 
 | Field | C# type | Rule |
 |---|---|---|
@@ -124,13 +128,22 @@ Each `SyntheticEntry` has eight fields. This is the test input contract in `T\Fi
 
 Derive the volume and full path from the parent chain and the extension from the final suffix of a file's `Name`. Directories have no extension. Neither scope nor access is a fixed property of the entry: supply them per benchmark scenario. `ReadOnly` does not mean access denied.
 
-**On-demand metadata:** `ReadMetadata(entryId)` maps each available key to a list of typed values, even for a single value. Untagged entries return an empty result. Generate values from the revision, seed and ID independently of enumeration or lookup order. Do not allocate a tag collection on every entry. Include executable product and description fields, standard music tags and arbitrary text keys. A name-only run needs no lookups.
+**On-demand metadata:** `ReadMetadata(entryId)` maps each available key to a list of typed values, even for a single value. Untagged entries return an empty result. Generate values from the seed and entry ID independently of enumeration or lookup order. Do not allocate a tag collection on every entry. Include executable product and description fields, standard music tags and arbitrary text keys. A name-only run needs no lookups.
 
-For example, if directory `42` resolves to `V:\Documents\Work\Music`, file `107` with parent `42` and name `track07.mp3` resolves to `V:\Documents\Work\Music\track07.mp3`. Only `ReadMetadata(107)` supplies values such as `Artist: ["Northwind", "Cedar"]`, `Year: [1998]` and `Mood: ["Acoustic"]`.
+For example, with the default seed, entry `121` has parent `101` and resolves to `V:\Documents\Work\Project-1\track-121.mp3`. Only `ReadMetadata(121)` supplies values such as `Artist: ["Vista", "Cedar"]`, `Year: [1988]` and `Studio Note: ["Acoustic"]`.
 
-Run the full scale benchmark explicitly, not in routine MSTest runs. Report the two datasets separately with revision, seed where applicable, counts, machine configuration, cold/warm measurements, bytes and peak memory. Separate input generation from measured searches. Score relevance against the real-file answer key when retrieval is available. Catalog timings do not measure disk traversal, extraction, OCR or inference.
+#### Running the benchmarks
 
-**P02 checks:** Start with `GoldQueriesHaveInScopePositivesAndOutOfScopeDecoys`. Check the counts and readable formats in `RealFilesMatchInventory`. On a small prefix, `SameSeedReplaysCatalog` compares different batch sizes, `ParentDirectoriesPrecedeChildren` checks path reconstruction and directory flags, and `MetadataLookupOrderIsIndependent` compares repeated, reordered and skipped lookups without changing the entry stream. Verify the full count in the opt-in run. P02 validates the fixtures, not a search engine; later tasks replay the expectations below.
+After a Release build, run either command from the solution directory. Without an option the tool prints usage only. Routine MSTest runs never enumerate the full catalog.
+
+```powershell
+dotnet run --project .\tools\AuFileExplorer.Benchmarks -c Release --no-build -- --real
+dotnet run --project .\tools\AuFileExplorer.Benchmarks -c Release --no-build -- --synthetic
+```
+
+Each process prints one JSON report. Cold and warm mean the first and second generation passes in that process, not a flushed OS disk cache. The timer excludes inventory checks and cleanup. Peak working set covers both passes together. Counts include roots; bytes are logical file lengths, not disk space allocated by the benchmark. The synthetic run neither traverses disk nor reads tags. Neither run measures extraction, OCR, inference, search latency or relevance. Score retrieval separately against the real-file labels once it exists.
+
+**P02 checks:** `GoldQueriesHaveInScopePositivesAndOutOfScopeDecoys` checks the answer key, `RealFilesMatchInventory` checks the inventory and `SearchCorpusFormatTests` reads the generated files. On a small prefix, `SameSeedReplaysCatalog` compares different batch sizes, `ParentDirectoriesPrecedeChildren` checks path reconstruction and directory flags, and `MetadataLookupOrderIsIndependent` compares repeated, reordered and skipped lookups without changing the entry stream. The opt-in run verifies the full count. P02 validates the fixtures, not a search engine; later tasks replay the expectations below.
 
 #### Search expectations
 
@@ -142,7 +155,7 @@ Run the full scale benchmark explicitly, not in routine MSTest runs. Report the 
 | All: `CV files` | Find fictitious resumes with unhelpful names in DOCX, ODT and PDF by content. A scan-only PDF joins when OCR is enabled; a random PDF is not a CV merely by extension. |
 | Regex: `(?i)^report-\d{4}\.pdf$` | Find matching names recursively, not near misses; malformed input produces a visible error instead of falling through to AI. |
 | Names: `bmis` | Return `FinalSubmission.md` and the `Submissions` folder because the fragment occurs inside their names, even without a model. |
-| All: `Northwind` vs `artist:"Northwind" ext:mp3` | Both find `track07.mp3` with Northwind as one of two artists. Only the plain query finds `Northwind.mp3` by another artist. Exclude an otherwise matching sibling and an inaccessible track. |
+| All: `Northwind` vs `artist:"Northwind" ext:mp3` | Both find `track07.mp3` with Northwind as the second of two artists. Only the plain query finds `Northwind.mp3` by another artist. Exclude an otherwise matching sibling and an inaccessible track. |
 | Album, track title, genre and release year | Use distinct values absent from filenames. Find each by plain `All` search and by its own field; distinguish release year from filesystem dates. |
 | Extension `mp3`, created in 2024, modified in 2025, size > 10 KiB | Check each filter alone and their intersection. Include a 100 KiB `.MP3`; exclude `.mp3.bak`, files with the wrong creation or modification year, and files of 2 or 10 KiB. |
 | Custom text: `meta["Mood"]:"Acoustic"` | Find a track whose only mention of `Acoustic` is in `Mood`; plain `Acoustic` must not find it. Put the same value under `Studio Note` on a second track and verify each explicit key finds only its own track. |
